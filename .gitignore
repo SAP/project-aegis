@@ -31,3 +31,5 @@ site/
 # Benchmark generated data
 benchmark/input_sanitization/data/generated/
 benchmark/input_sanitization/data/raw/
+
+superpowers/
