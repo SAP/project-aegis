@@ -8,24 +8,18 @@ agent already configured, so Aegis adds no OTel SDK/exporter dependency.
 from __future__ import annotations
 
 import os
-from importlib.metadata import PackageNotFoundError
-from importlib.metadata import version as _dist_version
+from typing import TYPE_CHECKING
 
+from aegis.telemetry._version import aegis_version
 from aegis.telemetry.constants import INSTRUMENTATION_SCOPE
+
+if TYPE_CHECKING:
+    from opentelemetry.metrics import Meter
 
 _meter = None
 
 
-def _aegis_version() -> str:
-    # Dist name is the placeholder "aegis-placeholder"; fall back if renamed or
-    # run from an uninstalled checkout. Version is only a scope label.
-    try:
-        return _dist_version("aegis-placeholder")
-    except PackageNotFoundError:
-        return "0.0.0"
-
-
-def get_meter():
+def get_meter() -> "Meter | None":
     """Return the agent's meter, or None when disabled / OTel is absent."""
     global _meter
     if os.getenv("AEGIS_OTEL_DISABLED", "false").lower() == "true":
@@ -35,5 +29,5 @@ def get_meter():
             from opentelemetry import metrics  # provided by the agent, not Aegis
         except ImportError:  # pragma: no cover — opentelemetry-api is a core dep
             return None
-        _meter = metrics.get_meter(INSTRUMENTATION_SCOPE, version=_aegis_version())
+        _meter = metrics.get_meter(INSTRUMENTATION_SCOPE, version=aegis_version())
     return _meter

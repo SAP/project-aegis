@@ -82,7 +82,7 @@ class TestMeter:
         monkeypatch.setenv("AEGIS_OTEL_DISABLED", "true")
         import aegis.telemetry._meter as m
 
-        m._meter = None  # reset cache
+        monkeypatch.setattr(m, "_meter", None)  # reset cache (auto-restored)
         assert m.get_meter() is None
 
     def test_start_span_still_importable(self):
