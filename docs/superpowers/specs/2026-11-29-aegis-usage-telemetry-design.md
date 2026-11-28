@@ -2,10 +2,20 @@
 
 Date: 2026-11-29 · Owner: @Tony · Repo: SAP/project-aegis
 
+> **Approach update (2026-11-29):** the owner directed that Aegis copy Cloud
+> SDK's telemetry implementation (not depend on the `sap-cloud-sdk` package, and
+> not use the lighter guard-loop alternative this spec originally proposed). The
+> binding design is therefore the **faithful Cloud SDK port** — `@record_metrics`
+> decorator + ported `constants.py` / `telemetry.py` / `metrics_decorator.py`,
+> with `_provider.py` replaced by a small `_meter.py` and a soft-imported tenant,
+> so there is no Cloud SDK dependency. See
+> `docs/superpowers/plans/2026-11-29-aegis-usage-telemetry.md` for the
+> implementation. The sections below record the grounding research and the
+> rejected guard-loop alternative for history.
+
 Supersedes the framing of *ADR: Usage Telemetry Decorator for Project Aegis
-Validators.md*. That ADR described a file-for-file port of Cloud SDK's
-`@record_metrics` decorator. Grounding it against `main` showed the premise was
-off, so this spec replaces the "port" with a much smaller change.
+Validators.md* only where the ADR's facts were wrong about the codebase (see
+below). The ADR's chosen option — port Cloud SDK's telemetry — stands.
 
 ## Why the ADR was rescoped
 
