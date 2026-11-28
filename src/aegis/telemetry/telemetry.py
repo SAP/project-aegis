@@ -97,9 +97,7 @@ def record_request_metric(
     if _request_counter is None:
         return
     try:
-        _request_counter.add(
-            1, default_attributes(capability, source, functionality, category, outcome, deprecated)
-        )
+        _request_counter.add(1, default_attributes(capability, source, functionality, category, outcome, deprecated))
     except Exception as e:  # noqa: BLE001 — telemetry must never raise into a verdict
         logger.debug("Failed to record request metric: %s", e)
 
@@ -117,8 +115,6 @@ def record_error_metric(
     if _error_counter is None:
         return
     try:
-        _error_counter.add(
-            1, default_attributes(capability, source, functionality, category, deprecated=deprecated)
-        )
+        _error_counter.add(1, default_attributes(capability, source, functionality, category, deprecated=deprecated))
     except Exception as e:  # noqa: BLE001
         logger.debug("Failed to record error metric: %s", e)

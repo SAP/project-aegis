@@ -78,9 +78,7 @@ def record_metrics(
                     record_error_metric(capability, source, functionality, category, deprecated)
                     raise
                 try:
-                    record_request_metric(
-                        capability, source, functionality, category, outcome_of(result), deprecated
-                    )
+                    record_request_metric(capability, source, functionality, category, outcome_of(result), deprecated)
                 except Exception:  # noqa: BLE001 — telemetry must never raise into a verdict
                     logger.debug("Failed to record request metric", exc_info=True)
                 return result
@@ -96,9 +94,7 @@ def record_metrics(
                 record_error_metric(capability, source, functionality, category, deprecated)
                 raise
             try:
-                record_request_metric(
-                    capability, source, functionality, category, outcome_of(result), deprecated
-                )
+                record_request_metric(capability, source, functionality, category, outcome_of(result), deprecated)
             except Exception:  # noqa: BLE001 — telemetry must never raise into a verdict
                 logger.debug("Failed to record request metric", exc_info=True)
             return result
