@@ -155,9 +155,19 @@ class TestRecording:
         assert "sap.aegis.outcome" not in match[0].attributes
         assert match[0].attributes["sap.aegis.source"] == "user-facing"  # None -> user-facing
 
-    def test_recording_never_raises(self):
+    def test_recording_never_raises(self, reader, monkeypatch):
+        from aegis.telemetry import telemetry as tel
         from aegis.telemetry.constants import Capability, Category, Outcome
-        from aegis.telemetry.telemetry import record_error_metric, record_request_metric
 
-        assert record_request_metric(Capability.VALIDATOR, None, "X", Category.OTHER, Outcome.PASS) is None
-        assert record_error_metric(Capability.VALIDATOR, None, "X", Category.OTHER) is None
+        # Force the recording path to raise internally; it must be swallowed.
+        tel._initialize_metrics()
+
+        class _Boom:
+            def add(self, *a, **k):
+                raise RuntimeError("boom")
+
+        monkeypatch.setattr(tel, "_request_counter", _Boom())
+        monkeypatch.setattr(tel, "_error_counter", _Boom())
+
+        assert tel.record_request_metric(Capability.VALIDATOR, None, "X", Category.OTHER, Outcome.PASS) is None
+        assert tel.record_error_metric(Capability.VALIDATOR, None, "X", Category.OTHER) is None
