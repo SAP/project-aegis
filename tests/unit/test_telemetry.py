@@ -6,6 +6,41 @@ from aegis import Guard
 from aegis.validators import BaseValidator, PassedResult
 
 
+def _requests_points(reader, name="sap.aegis.capability.requests"):
+    data = reader.get_metrics_data()
+    points = []
+    for rm in data.resource_metrics:
+        for sm in rm.scope_metrics:
+            for metric in sm.metrics:
+                if metric.name == name:
+                    points.extend(metric.data.data_points)
+    return points
+
+
+_READER = None
+
+
+@pytest.fixture
+def reader():
+    pytest.importorskip("opentelemetry.sdk.metrics")
+    from opentelemetry import metrics
+    from opentelemetry.sdk.metrics import MeterProvider
+    from opentelemetry.sdk.metrics.export import InMemoryMetricReader
+
+    import aegis.telemetry._meter as meter_mod
+    import aegis.telemetry.telemetry as tel
+
+    # set_meter_provider is first-call-wins per process, so bind one provider+reader
+    # once and reuse it; tests filter their own points by functionality.
+    global _READER
+    if _READER is None:
+        _READER = InMemoryMetricReader()
+        metrics.set_meter_provider(MeterProvider(metric_readers=[_READER]))
+    meter_mod._meter = None
+    tel._request_counter = tel._error_counter = None
+    return _READER
+
+
 class AlwaysPass(BaseValidator):
     """Minimal inline validator — the engine tests only need something that
     satisfies the protocol and emits a span."""
@@ -90,3 +125,39 @@ class TestMeter:
 
         with start_span("x"):
             pass
+
+
+class TestRecording:
+    def test_request_records_attributes(self, reader):
+        from aegis.telemetry.constants import Capability, Category, Outcome
+        from aegis.telemetry.telemetry import record_request_metric
+
+        record_request_metric(Capability.VALIDATOR, "engine", "URec", Category.PII, Outcome.BLOCK)
+
+        pts = _requests_points(reader)
+        match = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "URec"]
+        assert match
+        a = match[0].attributes
+        assert a["sap.aegis.capability"] == "validator"
+        assert a["sap.aegis.category"] == "pii"
+        assert a["sap.aegis.outcome"] == "block"
+        assert a["sap.aegis.source"] == "engine"
+
+    def test_error_records_without_outcome(self, reader):
+        from aegis.telemetry.constants import Capability, Category
+        from aegis.telemetry.telemetry import record_error_metric
+
+        record_error_metric(Capability.VALIDATOR, None, "UErr", Category.OTHER)
+
+        pts = _requests_points(reader, "sap.aegis.capability.errors")
+        match = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "UErr"]
+        assert match
+        assert "sap.aegis.outcome" not in match[0].attributes
+        assert match[0].attributes["sap.aegis.source"] == "user-facing"  # None -> user-facing
+
+    def test_recording_never_raises(self):
+        from aegis.telemetry.constants import Capability, Category, Outcome
+        from aegis.telemetry.telemetry import record_error_metric, record_request_metric
+
+        assert record_request_metric(Capability.VALIDATOR, None, "X", Category.OTHER, Outcome.PASS) is None
+        assert record_error_metric(Capability.VALIDATOR, None, "X", Category.OTHER) is None
