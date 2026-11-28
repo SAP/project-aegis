@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Final
 
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, record_metrics
 from aegis.validators.base import (
     BaseValidator,
     ContentView,
@@ -73,6 +74,7 @@ class SizeValidator(BaseValidator):
             raise ValueError(f"max_size_bytes must be non-negative, got {max_size_bytes}.")
         self.max_size_bytes = max_size_bytes
 
+    @record_metrics(Capability.VALIDATOR, "SizeValidator", Category.OTHER)
     async def validate(
         self,
         view: ContentView,

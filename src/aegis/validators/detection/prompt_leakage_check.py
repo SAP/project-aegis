@@ -24,6 +24,7 @@ from typing import Final
 from aegis._normalize import NormalizationConfig
 from aegis._normalize import normalize as apply_normalization
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, record_metrics
 from aegis.validators.base import (
     BaseValidator,
     ContentView,
@@ -250,6 +251,7 @@ class PromptLeakageCheck(BaseValidator):
             for index, fragment in enumerate(fragments)
         ]
 
+    @record_metrics(Capability.VALIDATOR, "PromptLeakageCheck", Category.PROMPT_INJECTION)
     async def validate(
         self,
         view: ContentView,

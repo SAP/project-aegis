@@ -59,6 +59,7 @@ from dataclasses import replace
 from typing import Final
 
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, record_metrics
 from aegis.validators._preprocessing import preprocess
 from aegis.validators.base import (
     BaseValidator,
@@ -263,6 +264,7 @@ class XxeDetector(BaseValidator):
         self.flag_bare_doctype = flag_bare_doctype
         self._max_input_chars = max_input_chars
 
+    @record_metrics(Capability.VALIDATOR, "XxeDetector", Category.OTHER)
     async def validate(
         self,
         view: ContentView,

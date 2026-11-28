@@ -12,6 +12,7 @@ from typing import Any, Final
 import nh3
 
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, mutate_outcome, record_metrics
 from aegis.validators import (
     BaseMutationValidator,
     ContentView,
@@ -178,6 +179,7 @@ class HtmlSanitizer(BaseMutationValidator):
             link_rel=self._link_rel,
         )
 
+    @record_metrics(Capability.VALIDATOR, "HtmlSanitizer", Category.OTHER)
     async def validate(self, view: ContentView, metadata: GuardMetadata | None = None) -> ValidationResult:
         """Report whether every part is already in its sanitized form.
 
@@ -227,6 +229,7 @@ class HtmlSanitizer(BaseMutationValidator):
             )
         return PassedResult()
 
+    @record_metrics(Capability.VALIDATOR, "HtmlSanitizer", Category.OTHER, outcome_of=mutate_outcome)
     async def mutate(
         self,
         view: ContentView,

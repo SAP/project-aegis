@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Final
 
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, record_metrics
 from aegis.validators.base import (
     BaseValidator,
     ContentView,
@@ -82,6 +83,7 @@ class LengthValidator(BaseValidator):
         self.min_length = min_length
         self.max_length = max_length
 
+    @record_metrics(Capability.VALIDATOR, "LengthValidator", Category.OTHER)
     async def validate(
         self,
         view: ContentView,

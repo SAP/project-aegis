@@ -294,3 +294,34 @@ class TestSourceTagging:
         m = M()
         MutationGuard("g").use(m)
         assert m._telemetry_source == "engine"
+
+
+class TestBuiltinsInstrumented:
+    @pytest.mark.asyncio
+    async def test_length_validator_records_through_guard(self, reader):
+        from aegis import Guard
+        from aegis.validators.detection import LengthValidator
+
+        await Guard("g").use(LengthValidator(max_length=5)).validate(value="ok")
+
+        pts = _requests_points(reader)
+        m = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "LengthValidator"]
+        assert m
+        assert m[0].attributes["sap.aegis.source"] == "engine"
+        assert m[0].attributes["sap.aegis.capability"] == "validator"
+        assert m[0].attributes["sap.aegis.outcome"] in {"pass", "block"}
+
+    @pytest.mark.asyncio
+    async def test_html_sanitizer_records_mutate(self, reader):
+        from aegis import MutationGuard
+        from aegis.validators.mutation import HtmlSanitizer
+
+        await MutationGuard("m").use(HtmlSanitizer()).validate(value="<script>x</script>hi")
+
+        pts = _requests_points(reader)
+        outcomes = {
+            p.attributes.get("sap.aegis.outcome")
+            for p in pts
+            if p.attributes.get("sap.aegis.functionality") == "HtmlSanitizer"
+        }
+        assert "mutate" in outcomes

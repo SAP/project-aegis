@@ -37,6 +37,7 @@ import re
 from typing import Final
 
 from aegis.metadata import GuardMetadata
+from aegis.telemetry import Capability, Category, record_metrics
 from aegis.validators._preprocessing import preprocess
 from aegis.validators.base import (
     BaseValidator,
@@ -196,6 +197,7 @@ class SqlInjectionDetector(BaseValidator):
         self.decode_obfuscation = decode_obfuscation
         self._max_input_chars = max_input_chars
 
+    @record_metrics(Capability.VALIDATOR, "SqlInjectionDetector", Category.OTHER)
     async def validate(
         self,
         view: ContentView,
