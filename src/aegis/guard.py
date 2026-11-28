@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import inspect
 import logging
 from dataclasses import replace
@@ -58,10 +59,9 @@ class Guard:
                 f"{type(validator).__name__} does not satisfy Validator protocol."
             )
         # Mark engine-invoked so the telemetry decorator records source="engine".
-        try:
+        # suppress: never block registration if the validator forbids attribute set (e.g. __slots__).
+        with contextlib.suppress(Exception):
             validator._telemetry_source = "engine"  # type: ignore[attr-defined]
-        except Exception:  # noqa: BLE001 — never block registration over telemetry
-            pass
         self._validators.append(ValidatorConfig(validator=validator, on_fail=on_fail))
         return self
 
