@@ -7,7 +7,9 @@ from typing import Any
 try:
     from opentelemetry import trace
 
-    _tracer = trace.get_tracer("aegis", "0.2.0")
+    from aegis.telemetry._meter import _aegis_version
+
+    _tracer = trace.get_tracer("aegis", _aegis_version())
 except ImportError:  # pragma: no cover — defensive fallback
     _tracer = None  # type: ignore[assignment]
 

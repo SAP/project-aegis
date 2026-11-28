@@ -75,3 +75,18 @@ class TestTelemetrySpans:
         guard = Guard("no-sdk").use(AlwaysPass())
         result = await guard.validate(value="hello")
         assert not result.has_failures
+
+
+class TestMeter:
+    def test_get_meter_none_when_disabled(self, monkeypatch):
+        monkeypatch.setenv("AEGIS_OTEL_DISABLED", "true")
+        import aegis.telemetry._meter as m
+
+        m._meter = None  # reset cache
+        assert m.get_meter() is None
+
+    def test_start_span_still_importable(self):
+        from aegis.telemetry import start_span  # re-exported from the package
+
+        with start_span("x"):
+            pass
