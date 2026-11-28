@@ -190,11 +190,11 @@ def _counters():
 
 
 def _tenant_attributes() -> dict[str, str]:
-    # ponytail: confirm the exact sap_cloud_sdk tenant API against the installed
-    # SDK before relying on tenant breakdown. Any failure -> no tenant attribute;
-    # telemetry must never break a verdict.
+    # Inherit the tenant the app set via Cloud SDK's set_tenant_id(). get_tenant_id()
+    # is a ContextVar lookup returning "" when unset, so the only failure is the SDK
+    # not being installed -> no tenant attribute. Telemetry must never break a verdict.
     try:
-        from sap_cloud_sdk import get_tenant_id  # type: ignore[import-not-found]
+        from sap_cloud_sdk.core.telemetry import get_tenant_id  # type: ignore[import-not-found]
 
         tenant_id = get_tenant_id()
     except Exception:  # noqa: BLE001 — soft, optional dependency
@@ -483,5 +483,5 @@ git commit -m "feat: record usage counters in MutationGuard loop"
 ## Self-review notes (for the implementer)
 
 - **Spec coverage:** `get_meter`/disable switch/version fix → Task 1; guard pass/block + error → Task 2; mutation `outcome="mutate"` → Task 3; "never raises / no-op without provider" → Task 1 `test_record_never_raises_even_with_no_provider`; "never emit content" → upheld by construction (only `functionality`/`outcome`/`tenant_id` are ever added). Dashboard/OSPO/retention are out of scope per the spec and have no task.
-- **`tenant_id` caveat:** the exact `sap_cloud_sdk` tenant import is unverified; `_tenant_attributes` swallows any failure and omits the attribute. Confirm the real API before relying on tenant breakdown.
+- **`tenant_id`:** verified against `SAP/cloud-sdk-python` — `from sap_cloud_sdk.core.telemetry import get_tenant_id`, a `ContextVar` lookup returning `""` when unset (set by the app via `set_tenant_id()`). `_tenant_attributes` swallows `ImportError` (SDK absent) and omits the attribute; the empty-string case is handled by the `if tenant_id` guard.
 - **No new dependency:** do not touch `pyproject.toml`; `opentelemetry-api` is already core and the SDK comes from the existing `telemetry` extra (test-only).
