@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 _meter = None
 
 
-def get_meter() -> "Meter | None":
+def get_meter() -> Meter | None:
     """Return the agent's meter, or None when disabled / OTel is absent."""
     global _meter
     if os.getenv("AEGIS_OTEL_DISABLED", "false").lower() == "true":

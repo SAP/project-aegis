@@ -171,3 +171,52 @@ class TestRecording:
 
         assert tel.record_request_metric(Capability.VALIDATOR, None, "X", Category.OTHER, Outcome.PASS) is None
         assert tel.record_error_metric(Capability.VALIDATOR, None, "X", Category.OTHER) is None
+
+
+class TestDecorator:
+    @pytest.mark.asyncio
+    async def test_async_validate_records_outcome_and_source(self, reader):
+        from aegis.telemetry import Capability, Category, record_metrics
+        from aegis.validators import BaseValidator, FailedResult
+
+        class Blocker(BaseValidator):
+            _telemetry_source = "engine"
+
+            @record_metrics(Capability.VALIDATOR, "Blocker", Category.PII)
+            async def validate(self, view, metadata=None):
+                return FailedResult(error_message="no", error_code="X")
+
+        await Blocker().validate(None)
+
+        pts = _requests_points(reader)
+        m = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "Blocker"]
+        assert m and m[0].attributes["sap.aegis.outcome"] == "block"
+        assert m[0].attributes["sap.aegis.source"] == "engine"
+
+    @pytest.mark.asyncio
+    async def test_async_error_records_and_reraises(self, reader):
+        from aegis.telemetry import Capability, Category, record_metrics
+
+        class Boom:
+            @record_metrics(Capability.VALIDATOR, "Boom", Category.OTHER)
+            async def validate(self, view, metadata=None):
+                raise ValueError("boom")
+
+        with pytest.raises(ValueError):
+            await Boom().validate(None)
+
+        pts = _requests_points(reader, "sap.aegis.capability.errors")
+        assert any(p.attributes.get("sap.aegis.functionality") == "Boom" for p in pts)
+
+    def test_disabled_returns_function_unchanged(self, monkeypatch):
+        monkeypatch.setenv("AEGIS_OTEL_DISABLED", "true")
+        import aegis.telemetry._meter as meter_mod
+
+        monkeypatch.setattr(meter_mod, "_meter", None)
+        from aegis.telemetry import Capability, Category, record_metrics
+
+        async def f(self):
+            return 1
+
+        wrapped = record_metrics(Capability.VALIDATOR, "f", Category.OTHER)(f)
+        assert wrapped is f  # no wrapping when disabled
