@@ -75,7 +75,10 @@ def record_metrics(
                 try:
                     result = await func(*args, **kwargs)
                 except Exception:
-                    record_error_metric(capability, source, functionality, category, deprecated)
+                    try:
+                        record_error_metric(capability, source, functionality, category, deprecated)
+                    except Exception:  # noqa: BLE001 — telemetry must never clobber the real exception
+                        logger.debug("Failed to record error metric", exc_info=True)
                     raise
                 try:
                     record_request_metric(capability, source, functionality, category, outcome_of(result), deprecated)
@@ -91,7 +94,10 @@ def record_metrics(
             try:
                 result = func(*args, **kwargs)
             except Exception:
-                record_error_metric(capability, source, functionality, category, deprecated)
+                try:
+                    record_error_metric(capability, source, functionality, category, deprecated)
+                except Exception:  # noqa: BLE001 — telemetry must never clobber the real exception
+                    logger.debug("Failed to record error metric", exc_info=True)
                 raise
             try:
                 record_request_metric(capability, source, functionality, category, outcome_of(result), deprecated)

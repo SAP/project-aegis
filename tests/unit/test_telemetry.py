@@ -172,6 +172,32 @@ class TestRecording:
         assert tel.record_request_metric(Capability.VALIDATOR, None, "X", Category.OTHER, Outcome.PASS) is None
         assert tel.record_error_metric(Capability.VALIDATOR, None, "X", Category.OTHER) is None
 
+    def test_attributes_are_a_fixed_allowlist(self):
+        from aegis.telemetry.constants import Capability, Category, Outcome
+        from aegis.telemetry.telemetry import default_attributes
+
+        with_outcome = default_attributes(Capability.VALIDATOR, "engine", "Foo", Category.PII, Outcome.BLOCK)
+        assert set(with_outcome) == {
+            "sap.tenancy.tenant_id",
+            "sap.aegis.capability",
+            "sap.aegis.functionality",
+            "sap.aegis.source",
+            "sap.aegis.category",
+            "sap.aegis.deprecated",
+            "sap.aegis.outcome",
+        }
+
+        without_outcome = default_attributes(Capability.VALIDATOR, None, "Foo", Category.PII)
+        assert "sap.aegis.outcome" not in without_outcome
+        assert set(without_outcome) == {
+            "sap.tenancy.tenant_id",
+            "sap.aegis.capability",
+            "sap.aegis.functionality",
+            "sap.aegis.source",
+            "sap.aegis.category",
+            "sap.aegis.deprecated",
+        }
+
 
 class TestDecorator:
     @pytest.mark.asyncio
