@@ -57,6 +57,11 @@ class Guard:
                 f"Guard requires a Validator (with name and validate()). "
                 f"{type(validator).__name__} does not satisfy Validator protocol."
             )
+        # Mark engine-invoked so the telemetry decorator records source="engine".
+        try:
+            validator._telemetry_source = "engine"  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001 — never block registration over telemetry
+            pass
         self._validators.append(ValidatorConfig(validator=validator, on_fail=on_fail))
         return self
 

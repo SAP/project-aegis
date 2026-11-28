@@ -265,3 +265,32 @@ class TestDecorator:
                 return "ok"
 
         assert await Validator().validate(None) == "ok"
+
+
+class TestSourceTagging:
+    def test_guard_use_tags_engine_source(self):
+        from aegis import Guard
+        from aegis.validators import BaseValidator, PassedResult
+
+        class V(BaseValidator):
+            async def validate(self, view, metadata=None):
+                return PassedResult()
+
+        v = V()
+        Guard("g").use(v)
+        assert v._telemetry_source == "engine"
+
+    def test_mutation_guard_use_tags_engine_source(self):
+        from aegis import MutationGuard
+        from aegis.validators import BaseMutationValidator, PassedResult
+
+        class M(BaseMutationValidator):
+            async def validate(self, view, metadata=None):
+                return PassedResult()
+
+            async def mutate(self, view, metadata=None, validation_failure=None):
+                return []
+
+        m = M()
+        MutationGuard("g").use(m)
+        assert m._telemetry_source == "engine"

@@ -45,6 +45,11 @@ class MutationGuard:
                 f"MutationGuard requires a MutationValidator (with validate() and mutate()). "
                 f"{type(validator).__name__} does not satisfy the protocol."
             )
+        # Mark engine-invoked so the telemetry decorator records source="engine".
+        try:
+            validator._telemetry_source = "engine"  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001 — never block registration over telemetry
+            pass
         self._validators.append(validator)
         return self
 
