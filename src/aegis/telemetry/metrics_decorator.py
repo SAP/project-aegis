@@ -9,6 +9,7 @@ wrapper is added (all validators are async) and an outcome attribute is recorded
 from __future__ import annotations
 
 import inspect
+import logging
 from collections.abc import Callable
 from functools import wraps
 from typing import Any
@@ -17,8 +18,10 @@ from aegis.telemetry._meter import get_meter
 from aegis.telemetry.constants import Outcome
 from aegis.telemetry.telemetry import record_error_metric, record_request_metric
 
+logger = logging.getLogger("aegis")
 
-def _detect_source(args: tuple, kwargs: dict) -> str | None:
+
+def _detect_source(args: tuple[Any, ...], kwargs: dict[str, Any]) -> str | None:
     source: str | None = None
     if args:
         source = getattr(args[0], "_telemetry_source", None)
@@ -37,7 +40,12 @@ def validate_outcome(result: Any) -> str:
 
 
 def mutate_outcome(result: Any) -> str:
-    """Outcome for a mutate() return: non-empty edits -> mutate, else block."""
+    """Outcome for a mutate() return: non-empty edits -> mutate, else block.
+
+    Keys purely on the edits list being non-empty, which can differ from the
+    engine's ``MutationGuardResult.was_mutated``: a non-empty list of no-op edits
+    still reports ``mutate`` here.
+    """
     return Outcome.MUTATE if result else Outcome.BLOCK
 
 
@@ -69,9 +77,12 @@ def record_metrics(
                 except Exception:
                     record_error_metric(capability, source, functionality, category, deprecated)
                     raise
-                record_request_metric(
-                    capability, source, functionality, category, outcome_of(result), deprecated
-                )
+                try:
+                    record_request_metric(
+                        capability, source, functionality, category, outcome_of(result), deprecated
+                    )
+                except Exception:  # noqa: BLE001 — telemetry must never raise into a verdict
+                    logger.debug("Failed to record request metric", exc_info=True)
                 return result
 
             return async_wrapper
@@ -84,9 +95,12 @@ def record_metrics(
             except Exception:
                 record_error_metric(capability, source, functionality, category, deprecated)
                 raise
-            record_request_metric(
-                capability, source, functionality, category, outcome_of(result), deprecated
-            )
+            try:
+                record_request_metric(
+                    capability, source, functionality, category, outcome_of(result), deprecated
+                )
+            except Exception:  # noqa: BLE001 — telemetry must never raise into a verdict
+                logger.debug("Failed to record request metric", exc_info=True)
             return result
 
         return wrapper

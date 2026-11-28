@@ -220,3 +220,48 @@ class TestDecorator:
 
         wrapped = record_metrics(Capability.VALIDATOR, "f", Category.OTHER)(f)
         assert wrapped is f  # no wrapping when disabled
+
+    @pytest.mark.asyncio
+    async def test_async_pass_records_pass_outcome(self, reader):
+        from aegis.telemetry import Capability, Category, record_metrics
+        from aegis.validators import BaseValidator, PassedResult
+
+        class Passer(BaseValidator):
+            @record_metrics(Capability.VALIDATOR, "Passer", Category.OTHER)
+            async def validate(self, view, metadata=None):
+                return PassedResult()
+
+        await Passer().validate(None)
+
+        pts = _requests_points(reader)
+        m = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "Passer"]
+        assert m and m[0].attributes["sap.aegis.outcome"] == "pass"
+
+    @pytest.mark.asyncio
+    async def test_async_mutate_outcome_records_mutate(self, reader):
+        from aegis.telemetry import Capability, Category, mutate_outcome, record_metrics
+
+        class Mutator:
+            @record_metrics(Capability.VALIDATOR, "Mut", Category.OTHER, outcome_of=mutate_outcome)
+            async def mutate(self, view, metadata=None):
+                return ["edit"]
+
+        await Mutator().mutate(None)
+
+        pts = _requests_points(reader)
+        m = [p for p in pts if p.attributes.get("sap.aegis.functionality") == "Mut"]
+        assert m and m[0].attributes["sap.aegis.outcome"] == "mutate"
+
+    @pytest.mark.asyncio
+    async def test_buggy_outcome_of_never_raises_on_success(self, reader):
+        from aegis.telemetry import Capability, Category, record_metrics
+
+        def boom(result):
+            raise RuntimeError("boom")
+
+        class Validator:
+            @record_metrics(Capability.VALIDATOR, "Buggy", Category.OTHER, outcome_of=boom)
+            async def validate(self, view, metadata=None):
+                return "ok"
+
+        assert await Validator().validate(None) == "ok"
