@@ -50,7 +50,7 @@ jobs:
         # (The individual hook repos in .pre-commit-config.yaml are still pinned
         # only by their mutable `rev:` tags, and their isolated environments live
         # outside uv.lock — that is pre-commit's own versioning, not this job's.)
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
 
       - name: Install dev dependencies
         # --locked asserts uv.lock matches pyproject.toml, so CI runs the exact
