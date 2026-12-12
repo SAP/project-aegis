@@ -17,6 +17,8 @@ test-results.xml
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 
 # Docs build
 site/
