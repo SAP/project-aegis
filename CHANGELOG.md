@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`ScopeCheck`** detection validator. Rejects requests outside the skills declared on an A2A
+  Agent Card. An injected `aegis.model_clients.LLMClient` judges intent semantically (the model,
+  credentials and temperature live on the client); with no client, or when a model call raises
+  `ModelClientError`, a deterministic keyword matcher decides instead. Conversation history comes
+  from `GuardMetadata.conversation_history`, and the request and history are fenced in the prompt
+  with fence tags escaped in the text. `fail_closed=True` fails with `MODEL_UNAVAILABLE` instead of
+  falling back to keywords. Fails with `OUT_OF_SCOPE`, `AMBIGUOUS_REQUEST`, `NO_SKILLS_DEFINED`,
+  `INVALID_SKILL_ID`, or `MODEL_UNAVAILABLE`; the model's reasoning stays in `details`, not in
+  `error_message`.
+
 - **Model-backed clients (`aegis.model_clients`)**: the seam a future model-backed
   validator will depend on. A validator declares an `LLMClient` and the application injects a
   configured client, keeping provider SDKs, API keys, and wire formats out of validator and
