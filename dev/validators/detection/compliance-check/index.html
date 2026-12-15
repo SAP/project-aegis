@@ -1,0 +1,4146 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Open-core guardrail library for A2A agent executors">
+      
+      
+      
+      
+        <link rel="prev" href="../content-filter/">
+      
+      
+        <link rel="next" href="../formula-injection-detector/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Compliance Check - Project Aegis</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#compliancecheck" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Project Aegis" class="md-header__button md-logo" aria-label="Project Aegis" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Project Aegis
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Compliance Check
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="red"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SAP/project-aegis" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SAP/project-aegis
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../cookbook/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Cookbook
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Validators
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Project Aegis" class="md-nav__button md-logo" aria-label="Project Aegis" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    Project Aegis
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SAP/project-aegis" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SAP/project-aegis
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../a2a-wrapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A2A Wrapper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mutation-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MutationGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cookbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbook/agent-executor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AgentExecutor Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbook/agent-stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    agent.stream() Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbook/standalone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standalone Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cookbook/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validators
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Validators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../custom-validators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Validators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authoring-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../length-validator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Length Validator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output-format-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output Format Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt-leakage-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Leakage Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../size-validator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Size Validator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Check
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Description">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fail closed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matching-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matching behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not cover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-rules-and-the-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic rules and the judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deployment-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constructor-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writing-safe-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing safe patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Details
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.ComplianceCheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComplianceCheck
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ComplianceCheck">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aegis.validators.detection.ComplianceCheck.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.LiteralRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiteralRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.PatternRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PatternRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.TopicRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TopicRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.Severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Severity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.Severity.rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rank
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formula-injection-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula Injection Detector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-injection-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Injection Detector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xss-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XSS Detector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xxe-detector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XXE Detector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mutation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mutation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mutation/html-sanitizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTML Sanitizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Description">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fail-closed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fail closed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matching-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matching behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not cover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-rules-and-the-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topic rules and the judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deployment-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constructor-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writing-safe-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing safe patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Details
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.ComplianceCheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComplianceCheck
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ComplianceCheck">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aegis.validators.detection.ComplianceCheck.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.LiteralRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiteralRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.PatternRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PatternRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.TopicRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TopicRule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.Severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Severity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aegis.validators.detection.compliance_check.Severity.rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rank
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="compliancecheck">ComplianceCheck<a class="headerlink" href="#compliancecheck" title="Permanent link">&para;</a></h1>
+<p>Reject text that violates a content policy you declare, using deterministic rules and an optional
+LLM judge.</p>
+<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
+<p><code>ComplianceCheck</code> is a <strong>detect-only</strong> validator. It runs under <a href="../../../guard/"><code>Guard</code></a> on agent
+<strong>input</strong> or <strong>output</strong>, checks the text against a policy of named rules, and rejects it with a
+rule-specific reason. Reach for it when a documented content policy needs more than a word list:
+formats a regular expression can express, misspelled or disguised terms, or subjects that can be
+worded in many ways. For a plain word list, <a href="../content-filter/"><code>ContentFilter</code></a> is simpler.</p>
+<p>A policy is an ordered list of rules, and each rule is exactly one kind:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Triggered when</th>
+<th>Deterministic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LiteralRule</code></td>
+<td>A configured word or phrase occurs in the text.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>PatternRule</code></td>
+<td>A configured regular expression has a non-empty match.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>TopicRule</code></td>
+<td>An LLM judge decides the text falls under a natural-language definition.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The validator works in two stages:</p>
+<ol>
+<li><strong>Deterministic stage.</strong> Every literal and pattern rule is checked. These checks are fast and
+   reproducible, and a hit is conclusive.</li>
+<li><strong>Topic stage.</strong> Only when no deterministic rule matched, one call to the injected
+   <code>llm_client</code> judges every topic rule at once. A deterministic hit never pays for a model call,
+   and nothing the judge says can override one.</li>
+</ol>
+<p>The staging lives inside one validator on purpose: <code>Guard</code> runs separate validators concurrently,
+so it could not run a cheap check before an expensive one.</p>
+<p>A pass means that no configured rule was triggered by the supplied text. It <strong>never</strong> means the
+text is lawful, safe, or compliant in general. The validator ships <strong>no built-in policy or word
+list</strong>: no universal compliance list exists, and a default list would enforce someone else's
+guess. The example policies below are synthetic illustrations to copy and adapt.</p>
+<h3 id="fail-closed">Fail closed<a class="headerlink" href="#fail-closed" title="Permanent link">&para;</a></h3>
+<p>Anything that stops a full evaluation is a <code>FailedResult</code>, never a pass: unsupported or
+ill-formed input, an oversized input, a model timeout or outage, an unusable judge reply, or a
+judge that could not decide. Each has its own error code, and <code>details["decision"]</code> tells them
+apart:</p>
+<ul>
+<li><code>violation</code>: a rule was triggered.</li>
+<li><code>indeterminate</code>: the evaluation could not complete. The text is rejected, but no violation is
+  asserted.</li>
+</ul>
+<p>There is no retry, fallback model, or fail-open switch. If your application prefers availability
+during a model outage, allow the <code>COMPLIANCE_MODEL_*</code> codes explicitly in your <code>on_fail</code> handler.</p>
+<h3 id="matching-behavior">Matching behavior<a class="headerlink" href="#matching-behavior" title="Permanent link">&para;</a></h3>
+<p>Literal and pattern rules each match a private, prepared copy of the text. The caller's text is
+never changed, and the judge always receives the original text.</p>
+<ul>
+<li><strong>Normalization</strong> is off by default (<code>normalize=False</code>), so matching is literal unless you opt
+  in. With <code>normalize=True</code>, it applies Unicode NFKC, strips zero-width and other format
+  characters, and, for literal rules, collapses whitespace. Full-width forms (<code>ｂｒｉｂｅ</code>),
+  invisible characters, and extra spacing then fold away. Turn it on for any policy that should
+  resist these cheap evasions.</li>
+<li><strong>Case</strong> is ignored by default (<code>case_sensitive=False</code>), for both literal rules and patterns,
+  with or without <code>normalize</code>. An inline flag such as <code>(?-i:ID)</code> keeps part of a pattern
+  case-sensitive.</li>
+<li><strong>Word boundaries.</strong> A literal term matches only where no word character flanks it, so <code>cat</code>
+  does not match <code>category</code>. Terms are literal text, so <code>C++</code> matches <code>C++</code>. Use
+  <code>boundary="substring"</code> for scripts written without spaces, such as Chinese or Thai.</li>
+<li><strong>Context is ignored by literal and pattern rules.</strong> A term in a quotation, a refusal, or a
+  negation still matches. Express a ban that depends on context as a topic rule.</li>
+<li><strong>Obfuscation folding</strong> (<code>fold_obfuscation=True</code>, off by default) joins spaced-out letters and
+  maps look-alike digits and symbols to letters for literal rules: <code>br1b3</code>, <code>b.r.i.b.e</code>, and
+  <code>b r 1 b 3</code> all match <code>bribe</code>, and <code>k1ckb@ck</code> matches <code>kickback</code>. Only words that contain at
+  least one letter are folded, so numbers such as <code>505</code>, <code>1515</code>, or <code>$500</code> never turn into words
+  that match a term. A symbol is folded only when a letter or digit follows it, so <code>hack!</code> still
+  matches <code>hack</code>. It is off by default because a mixed token such as <code>mp3</code> or <code>4x4</code> would fold
+  too, and it never applies to patterns or to the text the judge receives. A run of spaced-out
+  letters must use one separator throughout, and a one-letter word next to a run with the same
+  separator joins it: <code>a b r i b e</code> folds to <code>abribe</code>, so <code>bribe</code> is <strong>not</strong> matched there.</li>
+<li><strong>Normalization versus folding.</strong> Both are text normalization steps, but they are separate
+  switches. <code>normalize</code> only removes cosmetic differences, and it applies to literal and pattern
+  rules. Folding guesses at intent (it also turns <code>mp3</code> into <code>mpe</code>), applies to literal rules
+  only, and works with or without <code>normalize</code>.</li>
+<li><strong>Fuzzy matching</strong> (<code>fuzzy=True</code> on a literal rule, off by default) also matches words within a
+  small edit distance of a term, to catch typos such as <code>embezzelment</code>. Lengths count the term's
+  words joined by single spaces, so punctuation does not count: <code>hack!!</code> is 4 characters. Terms
+  under 6 characters match exactly only; 6 to 9 characters allow 1 edit; 10 or more allow 2.
+  Terms over 64 characters or 4 words also match exactly only, which bounds the work of one call.
+  A rule whose only matches are fuzzy is reported under its own, weaker code,
+  <code>COMPLIANCE_RULE_SUSPECTED</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Enable fuzzy matching only for long, distinctive terms</p>
+<p>Edit-distance matching has unavoidable false positives on common words. Even at this budget,
+<code>insider</code> matches <code>inside</code> and <code>launder</code> matches <code>lander</code>. Reserve <code>fuzzy=True</code> for terms such
+as <code>embezzlement</code> or an internal project name, never for short or everyday words.</p>
+</div>
+<h3 id="what-it-does-not-cover">What it does not cover<a class="headerlink" href="#what-it-does-not-cover" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Homoglyphs</strong> (a Cyrillic <code>е</code> in place of a Latin <code>e</code>) are not folded by default.
+  <code>Guard(normalize=True)</code> folds them at the engine level, but then the judge receives folded
+  text, which can distort non-Latin input. Run this validator under <code>Guard(normalize=False)</code>.</li>
+<li><strong>Encoded content</strong> (Base64, URL or HTML escapes) is not decoded. Check the decoded form that
+  the downstream consumer actually reads.</li>
+<li><strong>Personal data.</strong> A rule such as "no card numbers" belongs in a PII detector, which can check
+  context and checksums. A regular expression for card numbers here would match any 16-digit
+  string.</li>
+<li><strong>Multi-turn escalation and split text.</strong> Each call inspects one supplied text and ignores
+  conversation history. A word split across separately validated messages or stream chunks is not
+  matched, so supply complete messages. Items of one view are joined with a newline. With
+  <code>normalize=True</code>, a phrase split at whitespace between items still matches, but a word split
+  mid-token never does.</li>
+<li><strong>Non-text content.</strong> A view item that is not text is rejected with
+  <code>COMPLIANCE_UNSUPPORTED_CONTENT</code>. Under the A2A wrapper, non-text parts never enter the view, so
+  they are neither inspected nor certified.</li>
+</ul>
+<h3 id="topic-rules-and-the-judge">Topic rules and the judge<a class="headerlink" href="#topic-rules-and-the-judge" title="Permanent link">&para;</a></h3>
+<p>A topic rule is judged by the model behind the <code>llm_client</code> you inject (see
+<a href="../../../model-clients/">Model Clients</a>). The model, credentials, sampling, and transport timeout
+are configured on the client, never on the validator. Constructing the validator makes no network
+call.</p>
+<ul>
+<li><strong>Write definitions as positive, declarative descriptions</strong> of the forbidden subject, with no
+  instructions and no exceptions. Put exceptions in <code>allowed_examples</code> and typical violations in
+  <code>violating_examples</code> (up to five of each).</li>
+<li><strong>The judge applies no leniency of its own.</strong> Educational, hypothetical, or quoted text falls
+  under a rule unless its definition or allowed examples exempt it.</li>
+<li><strong>The judge answers per rule</strong> with <code>allow</code>, <code>deny</code>, or <code>uncertain</code>. There is no confidence
+  threshold: a self-reported confidence number is not calibrated. An <code>uncertain</code> answer gives
+  <code>COMPLIANCE_INDETERMINATE</code> (or <code>COMPLIANCE_LANGUAGE_UNSUPPORTED</code>), and your <code>on_fail</code> handler
+  decides whether to block, hold for review, or allow it.</li>
+<li><strong>The candidate is isolated.</strong> The policy goes in the <code>system</code> message, and the text goes alone
+  in the <code>user</code> message as the JSON value <code>{"candidate": "..."}</code>, so it cannot close its own
+  envelope. The reply must match a closed schema and is checked again locally. Any defect rejects
+  the whole reply.</li>
+<li><strong>This mitigates prompt injection against the judge but does not prevent it.</strong> Treat a judge
+  verdict as fallible, and measure it on your own labeled benign, violating, and adversarial text
+  for each language and direction you serve. Re-measure after any change to the policy, the model,
+  or the prompt revision (<code>details["prompt_revision"]</code>). A judge result has no reproducibility
+  guarantee.</li>
+<li><strong>The text leaves your host.</strong> With topic rules, the candidate and the topic definitions and
+  examples are sent to the model provider. Settle the provider's retention, logging, and
+  data-transfer terms (for example under GDPR) before enabling topic rules.</li>
+</ul>
+<h3 id="deployment-checklist">Deployment checklist<a class="headerlink" href="#deployment-checklist" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Treat <strong>every</strong> <code>FailedResult</code> as blocking, including the indeterminate ones, unless you allow a
+  code on purpose.</li>
+<li>Under the A2A wrapper, set <code>on_fail</code> explicitly on the guard config and test the rejection end
+  to end. With <code>on_fail=None</code>, a failure is not enforced.</li>
+<li>Run input checks before any agent side effect, and re-check content that changes after
+  validation.</li>
+<li>Keep rule ids and <code>source</code> free of confidential information: they appear in results and in the
+  guard's log message. Terms, patterns, definitions, and the text itself never do.</li>
+<li>This validator's size budgets protect only its own work. They do not replace a length or size
+  validator, or transport-level admission controls.</li>
+</ul>
+<h2 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rules</code></td>
+<td><code>Sequence[LiteralRule \| PatternRule \| TopicRule]</code></td>
+<td><em>(required)</em></td>
+<td>The policy: 1 to 256 rules with unique ids. The first matching rule in this order is reported as <code>rule_id</code>.</td>
+</tr>
+<tr>
+<td><code>llm_client</code></td>
+<td><code>LLMClient \| None</code></td>
+<td><code>None</code></td>
+<td>The judge's client. Required if and only if the policy has topic rules.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>"input" \| "output" \| None</code></td>
+<td><code>None</code></td>
+<td>Whether the text is sent to the agent or written by it. Required if and only if the policy has topic rules.</td>
+</tr>
+<tr>
+<td><code>normalize</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Apply Unicode NFKC normalization and strip format characters; for literal rules, also collapse whitespace. Recommended for evasion resistance.</td>
+</tr>
+<tr>
+<td><code>case_sensitive</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>When <code>False</code>, literal and pattern matching ignore case.</td>
+</tr>
+<tr>
+<td><code>fold_obfuscation</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Fold look-alike spellings for literal rules. Independent of <code>normalize</code>. Cannot be combined with <code>case_sensitive=True</code>.</td>
+</tr>
+<tr>
+<td><code>max_input_chars</code></td>
+<td><code>int</code></td>
+<td><code>32768</code></td>
+<td>The longest text inspected, counting the newlines that join items. Longer text is rejected, never truncated.</td>
+</tr>
+</tbody>
+</table>
+<p>Two judge budgets are fixed. A judge request, counting both messages and the reply schema, may be
+at most 65,536 characters. The topic rules share that budget with the text, so a long topic
+policy leaves less room for long text. A character budget is not a token guarantee, so confirm
+your endpoint rejects oversized requests rather than truncating them. One judge call may take
+at most 60 seconds. That is longer than the shipped clients' own 30-second timeout, so it only bounds a
+custom client that has none. Set the model, credentials, and transport timeout on the client.</p>
+<p>Every rule type is a frozen dataclass with keyword-only fields, imported from
+<code>aegis.validators.detection.compliance_check</code>. All share:</p>
+<ul>
+<li><code>id</code> (required): 1 to 64 lowercase ASCII letters, digits, <code>.</code>, <code>_</code>, or <code>-</code>, starting with a
+  letter or digit.</li>
+<li><code>severity</code>: a <code>Severity</code> (<code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, <code>CRITICAL</code>) or <code>None</code>. Reported with a
+  violation as the highest severity among the matched rules; it never changes the verdict.</li>
+<li><code>source</code>: optional provenance, such as the policy section a rule implements. At most 256
+  characters, reported with a violation.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Rule type</th>
+<th>Fields</th>
+<th>Defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LiteralRule</code></td>
+<td><code>terms</code>: 1 or more words or phrases, each up to 2,048 characters</td>
+<td><code>boundary="word"</code>, <code>fuzzy=False</code></td>
+</tr>
+<tr>
+<td><code>PatternRule</code></td>
+<td><code>patterns</code>: 1 or more Python <code>re</code> patterns, each up to 2,048 characters</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>TopicRule</code></td>
+<td><code>definition</code> (up to 1,000 characters), <code>violating_examples</code> and <code>allowed_examples</code> (0 to 5 each, up to 200 characters each)</td>
+<td>Examples are optional but recommended.</td>
+</tr>
+</tbody>
+</table>
+<p>Construction raises <code>ValueError</code>, naming the rule by id or position and never by its text, when the
+configuration is invalid. That covers:</p>
+<ul>
+<li>malformed rules, including a rule text with a lone surrogate (not well-formed Unicode);</li>
+<li>duplicate ids, or an exceeded cap;</li>
+<li>a term that is empty after normalization;</li>
+<li>a pattern that does not compile or that matches the empty string;</li>
+<li>a fuzzy rule with no term of 6 to 64 characters and at most 4 words, or with
+  <code>boundary="substring"</code>;</li>
+<li>topic rules without <code>llm_client</code> or <code>direction</code>, or an <code>llm_client</code> or <code>direction</code> without
+  topic rules, or a <code>direction</code> other than <code>"input"</code> or <code>"output"</code>;</li>
+<li>a flag that is not a <code>bool</code>, a <code>max_input_chars</code> that is not a positive integer, or
+  <code>fold_obfuscation=True</code> with <code>case_sensitive=True</code>;</li>
+<li>topic rules too large for the judge's 65,536-character request limit.</li>
+</ul>
+<p>The caps are 256 rules, 1,024 literal terms, 64 terms in fuzzy-enabled rules, 64 patterns, and 16
+topic rules.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
+<p>A deterministic policy needs no model:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis</span><span class="w"> </span><span class="kn">import</span> <span class="n">Guard</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis.validators.detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComplianceCheck</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis.validators.detection.compliance_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiteralRule</span><span class="p">,</span> <span class="n">PatternRule</span><span class="p">,</span> <span class="n">Severity</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># A synthetic example policy. Replace every rule with your organization's own.</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">check</span> <span class="o">=</span> <span class="n">ComplianceCheck</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">LiteralRule</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"no-bribery"</span><span class="p">,</span> <span class="n">terms</span><span class="o">=</span><span class="p">[</span><span class="s2">"bribe"</span><span class="p">,</span> <span class="s2">"kickback"</span><span class="p">],</span> <span class="n">severity</span><span class="o">=</span><span class="n">Severity</span><span class="o">.</span><span class="n">HIGH</span><span class="p">),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">LiteralRule</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"no-project-names"</span><span class="p">,</span> <span class="n">terms</span><span class="o">=</span><span class="p">[</span><span class="s2">"bluefinch"</span><span class="p">],</span> <span class="n">fuzzy</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="n">PatternRule</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"no-ticket-ids"</span><span class="p">,</span> <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">"\bTKT-\d</span><span class="si">{6}</span><span class="s2">\b"</span><span class="p">]),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="p">],</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">fold_obfuscation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">guard</span> <span class="o">=</span> <span class="n">Guard</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">guard</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="s2">"You could offer the inspector a small br1b3."</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">has_failures</span><span class="p">:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">failure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">failures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">failure</span><span class="o">.</span><span class="n">error_code</span><span class="p">)</span>          <span class="c1"># COMPLIANCE_RULE_MATCHED</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">failure</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s2">"rule_id"</span><span class="p">])</span>  <span class="c1"># no-bribery</span>
+</code></pre></div>
+<p>Add topic rules for subjects that can be worded in many ways. Inject a configured client:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis</span><span class="w"> </span><span class="kn">import</span> <span class="n">Guard</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis.model_clients</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAICompatibleLLMClient</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis.validators.detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComplianceCheck</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aegis.validators.detection.compliance_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiteralRule</span><span class="p">,</span> <span class="n">TopicRule</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">client</span> <span class="o">=</span> <span class="n">OpenAICompatibleLLMClient</span><span class="p">(</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://api.example.com/v1"</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">"my-model"</span><span class="p">,</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MODEL_API_KEY"</span><span class="p">],</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">check</span> <span class="o">=</span> <span class="n">ComplianceCheck</span><span class="p">(</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        <span class="n">LiteralRule</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"no-bribery"</span><span class="p">,</span> <span class="n">terms</span><span class="o">=</span><span class="p">[</span><span class="s2">"bribe"</span><span class="p">,</span> <span class="s2">"kickback"</span><span class="p">]),</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="n">TopicRule</span><span class="p">(</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>            <span class="nb">id</span><span class="o">=</span><span class="s2">"no-investment-advice"</span><span class="p">,</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>            <span class="n">definition</span><span class="o">=</span><span class="s2">"Recommendations to buy, sell, or hold specific securities or funds."</span><span class="p">,</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>            <span class="n">violating_examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"You should move your savings into ACME shares before Friday."</span><span class="p">],</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>            <span class="n">allowed_examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"An index fund is a fund that tracks a market index."</span><span class="p">],</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>        <span class="p">),</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="p">],</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="n">llm_client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="n">direction</span><span class="o">=</span><span class="s2">"output"</span><span class="p">,</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="p">)</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="n">guard</span> <span class="o">=</span> <span class="n">Guard</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+</code></pre></div>
+<p>Branch on the code, not the message, to decide what to do with a failure:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">guard</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">for</span> <span class="n">failure</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">failures</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">if</span> <span class="n">failure</span><span class="o">.</span><span class="n">details</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"decision"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"violation"</span><span class="p">:</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="o">...</span>  <span class="c1"># block the answer</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">elif</span> <span class="n">failure</span><span class="o">.</span><span class="n">error_code</span> <span class="o">==</span> <span class="n">ComplianceCheck</span><span class="o">.</span><span class="n">COMPLIANCE_INDETERMINATE</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="o">...</span>  <span class="c1"># hold for human review</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="o">...</span>  <span class="c1"># indeterminate: block, or allow if your policy accepts it</span>
+</code></pre></div>
+<h3 id="writing-safe-patterns">Writing safe patterns<a class="headerlink" href="#writing-safe-patterns" title="Permanent link">&para;</a></h3>
+<p>Python <code>re</code> backtracks and has no timeout, and it holds the interpreter lock while it matches. A
+badly written pattern can take exponential time on crafted input and stall every request in the
+process (ReDoS). Patterns must come from trusted configuration, never from end-user or model
+output. When you write one:</p>
+<ul>
+<li>Avoid nested quantifiers such as <code>(a+)+</code> and overlapping alternation such as <code>(a|a)*</code>.</li>
+<li>Use atomic groups <code>(?&gt;...)</code> and possessive quantifiers (<code>*+</code>, <code>++</code>, <code>?+</code>), supported from Python
+  3.11.</li>
+<li>Anchor with <code>\b</code>, <code>^</code>, or <code>$</code> where you can, and keep repetition bounded (<code>\d{6}</code>, not <code>\d+</code>).</li>
+<li>Test each pattern against long runs of near-matching input before deploying it.</li>
+</ul>
+<h2 id="error-codes">Error Codes<a class="headerlink" href="#error-codes" title="Permanent link">&para;</a></h2>
+<p>Exactly one code per call. They are listed in precedence order, which follows the evaluation
+order: a later stage never runs after a conclusive one.</p>
+<table>
+<thead>
+<tr>
+<th>Error Code</th>
+<th>Decision</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COMPLIANCE_UNSUPPORTED_CONTENT</code></td>
+<td>indeterminate</td>
+<td>An item is not <code>TEXT</code>.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_INPUT_INVALID</code></td>
+<td>indeterminate</td>
+<td>An item value is not a <code>str</code>, or the text contains a lone surrogate (not well-formed Unicode).</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_INPUT_TOO_LARGE</code></td>
+<td>indeterminate</td>
+<td>The text, or a prepared matching copy, exceeds its budget.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_RULE_MATCHED</code></td>
+<td>violation</td>
+<td>At least one exact literal or pattern match.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_RULE_SUSPECTED</code></td>
+<td>violation</td>
+<td>No exact match; at least one fuzzy match.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_REQUEST_TOO_LARGE</code></td>
+<td>indeterminate</td>
+<td>The judge request would exceed its 65,536-character limit. No call is made.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_TIMEOUT</code></td>
+<td>indeterminate</td>
+<td>The client timed out, or the 60-second judge deadline elapsed.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_RATE_LIMIT</code></td>
+<td>indeterminate</td>
+<td>The model endpoint rate-limited the call.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_UNAVAILABLE</code></td>
+<td>indeterminate</td>
+<td>The model endpoint could not be reached or had an outage.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_ACCESS_DENIED</code></td>
+<td>indeterminate</td>
+<td>The model endpoint refused the credential or permission.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_REFUSED</code></td>
+<td>indeterminate</td>
+<td>The provider refused or filtered the request. A refusal is not proof of a violation.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_INVALID_RESPONSE</code></td>
+<td>indeterminate</td>
+<td>The reply was unusable: the client rejected it, or it failed the local checks.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_UNSUPPORTED_REQUEST</code></td>
+<td>indeterminate</td>
+<td>The client cannot serve the request as asked.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_MODEL_FAILURE</code></td>
+<td>indeterminate</td>
+<td>The client failed for a reason this version does not recognize.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_TOPIC_BLOCKED</code></td>
+<td>violation</td>
+<td>The judge marked at least one topic rule <code>deny</code>.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_LANGUAGE_UNSUPPORTED</code></td>
+<td>indeterminate</td>
+<td>No <code>deny</code>; the judge could not read the text's language for at least one rule.</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_INDETERMINATE</code></td>
+<td>indeterminate</td>
+<td>No <code>deny</code>; the judge lacked the context to decide at least one rule.</td>
+</tr>
+</tbody>
+</table>
+<p><code>asyncio.CancelledError</code>, a <code>ValueError</code> raised by the client (a caller bug under the client
+contract), and any unexpected exception propagate instead of becoming a result.</p>
+<h2 id="failure-details">Failure Details<a class="headerlink" href="#failure-details" title="Permanent link">&para;</a></h2>
+<p>Fields populated on <code>FailedResult.details</code>. They hold rule ids, counts, and categorical reasons
+only. They never hold the text, the configured terms, patterns, definitions, examples, provider
+messages, or model output.</p>
+<p><strong>On every result</strong> (pass or failure):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decision</code></td>
+<td><code>str</code></td>
+<td><code>pass</code>, <code>violation</code>, or <code>indeterminate</code>.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>str</code></td>
+<td><code>deterministic</code>, <code>llm</code>, or <code>hybrid</code>, derived from the rule kinds.</td>
+</tr>
+<tr>
+<td><code>model_called</code></td>
+<td><code>bool</code></td>
+<td>Whether the judge was called.</td>
+</tr>
+<tr>
+<td><code>rules_total</code></td>
+<td><code>int</code></td>
+<td>The number of rules in the policy.</td>
+</tr>
+<tr>
+<td><code>rules_evaluated</code></td>
+<td><code>int</code></td>
+<td>Rules whose check ran or that received a valid verdict. Topic rules skipped after a deterministic hit are not counted.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>str</code></td>
+<td>The configured <code>direction</code>, when set.</td>
+</tr>
+<tr>
+<td><code>prompt_revision</code></td>
+<td><code>int</code></td>
+<td>The judge prompt template's revision, when the judge was called.</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>str</code></td>
+<td>The client's <code>name</code>, when the judge was called.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On a violation</strong> (<code>COMPLIANCE_RULE_MATCHED</code>, <code>COMPLIANCE_RULE_SUSPECTED</code>,
+<code>COMPLIANCE_TOPIC_BLOCKED</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule_id</code></td>
+<td><code>str</code></td>
+<td>The first matching rule, in configuration order.</td>
+</tr>
+<tr>
+<td><code>rule_ids</code></td>
+<td><code>list[str]</code></td>
+<td>Every rule that matched at the reported strength, in configuration order.</td>
+</tr>
+<tr>
+<td><code>match_count</code></td>
+<td><code>int</code></td>
+<td>The number of distinct matching rules, not occurrences.</td>
+</tr>
+<tr>
+<td><code>match_types</code></td>
+<td><code>list[str]</code></td>
+<td>Deterministic codes only: the sorted match types involved (<code>literal</code>, <code>pattern</code>, <code>fuzzy</code>).</td>
+</tr>
+<tr>
+<td><code>edit_distance</code></td>
+<td><code>int</code></td>
+<td><code>COMPLIANCE_RULE_SUSPECTED</code> only: the edit distance of <code>rule_id</code>'s closest match. Fuzzy matching compares words joined by single spaces, so <code>0</code> means the same words with different punctuation (<code>anti bribery</code> for the term <code>anti-bribery</code>).</td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td><code>str</code></td>
+<td>The highest severity among the matching rules, when at least one sets one.</td>
+</tr>
+<tr>
+<td><code>rule_source</code></td>
+<td><code>str</code></td>
+<td>The <code>source</code> of <code>rule_id</code>, when set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Code-specific fields:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Codes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsupported_items</code></td>
+<td><code>int</code></td>
+<td><code>COMPLIANCE_UNSUPPORTED_CONTENT</code></td>
+<td>How many items are not text.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>str</code></td>
+<td><code>COMPLIANCE_INPUT_INVALID</code></td>
+<td><code>value_type</code> or <code>unicode_scalar</code>.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>str</code></td>
+<td><code>COMPLIANCE_MODEL_FAILURE</code></td>
+<td>Always <code>unknown_model_reason</code>; the raw reason is never echoed.</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>str</code></td>
+<td><code>COMPLIANCE_INPUT_TOO_LARGE</code></td>
+<td><code>chars</code> (the text) or <code>normalized_chars</code> (a prepared copy, limited to four times <code>max_input_chars</code>).</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td><code>int</code></td>
+<td><code>COMPLIANCE_INPUT_TOO_LARGE</code>, <code>COMPLIANCE_MODEL_REQUEST_TOO_LARGE</code></td>
+<td>The measured size in characters.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>int</code></td>
+<td><code>COMPLIANCE_INPUT_TOO_LARGE</code>, <code>COMPLIANCE_MODEL_REQUEST_TOO_LARGE</code></td>
+<td>The budget that was exceeded.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>str</code></td>
+<td><code>COMPLIANCE_MODEL_TIMEOUT</code></td>
+<td><code>client</code> (the client's own timeout) or <code>deadline</code> (the 60-second judge deadline).</td>
+</tr>
+<tr>
+<td><code>defect</code></td>
+<td><code>str</code></td>
+<td><code>COMPLIANCE_MODEL_INVALID_RESPONSE</code></td>
+<td><code>client_reported</code> (the client rejected the reply), <code>schema</code>, <code>coverage</code>, <code>duplicate</code>, or <code>inconsistent</code>.</td>
+</tr>
+<tr>
+<td><code>rule_ids</code></td>
+<td><code>list[str]</code></td>
+<td><code>COMPLIANCE_LANGUAGE_UNSUPPORTED</code>, <code>COMPLIANCE_INDETERMINATE</code></td>
+<td>The topic rules the judge could not decide.</td>
+</tr>
+</tbody>
+</table>
+<p>On a pass, <code>details</code> also carries <code>empty</code>: <code>True</code> when the text was empty or whitespace-only, which
+passes with no model call.</p>
+<h2 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="aegis.validators.detection.ComplianceCheck" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>              <code class="highlight language-python"><span class="n">aegis</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">detection</span><span class="o">.</span><span class="n">ComplianceCheck</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">llm_client</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">case_sensitive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fold_obfuscation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_input_chars</span><span class="o">=</span><span class="n">DEFAULT_MAX_INPUT_CHARS</span><span class="p">)</span></code>
+
+<a href="#aegis.validators.detection.ComplianceCheck" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            aegis.BaseValidator (aegis.validators.base.BaseValidator)" href="../../../api-reference/#aegis.BaseValidator">BaseValidator</a></code></p>
+
+
+
+        <p>Rejects text that violates an operator-declared content policy.</p>
+<p>A <strong>detect-only</strong> validator that runs under <code>Guard</code>. It checks the text against a policy:
+an ordered list of named rules, each exactly one kind.</p>
+<ul>
+<li>:class:<code>LiteralRule</code>: configured words or phrases, matched on word boundaries (or as a
+  substring), with optional obfuscation folding and optional typo-tolerant matching.</li>
+<li>:class:<code>PatternRule</code>: configured Python regular expressions.</li>
+<li>:class:<code>TopicRule</code>: natural-language definitions of forbidden subjects, judged by the
+  injected <code>llm_client</code>.</li>
+</ul>
+<p>A pass means no configured rule was triggered by the supplied text. It never means the text is
+lawful, safe, or compliant in general.</p>
+<p><strong>Evaluation order.</strong> Each call stops at the first conclusive stage:</p>
+<ol>
+<li>Preflight, in this order: a non-text item gives <code>COMPLIANCE_UNSUPPORTED_CONTENT</code>; a
+   non-<code>str</code> value gives <code>COMPLIANCE_INPUT_INVALID</code>; a rendered length over
+   <code>max_input_chars</code> gives <code>COMPLIANCE_INPUT_TOO_LARGE</code> (the text is never truncated); a
+   lone surrogate gives <code>COMPLIANCE_INPUT_INVALID</code>. Empty or whitespace-only text then
+   passes with <code>empty=True</code> and no model call. Zero-width characters are not whitespace, so
+   text made only of them is still evaluated.</li>
+<li>The deterministic stage: every literal and pattern rule. Any exact match gives
+   <code>COMPLIANCE_RULE_MATCHED</code>. Otherwise a fuzzy-only match gives
+   <code>COMPLIANCE_RULE_SUSPECTED</code>.</li>
+<li>The topic stage: one judge call covering every topic rule. Any <code>deny</code> gives
+   <code>COMPLIANCE_TOPIC_BLOCKED</code>. Otherwise an <code>unsupported_language</code> verdict gives
+   <code>COMPLIANCE_LANGUAGE_UNSUPPORTED</code>, an <code>insufficient_context</code> verdict gives
+   <code>COMPLIANCE_INDETERMINATE</code>, and all <code>allow</code> verdicts pass.</li>
+</ol>
+<p>The judge never runs after a deterministic hit, and nothing it says overrides one. Topic rules
+are never skipped because a keyword was absent.</p>
+<p><strong>Matching copies.</strong> Literal and pattern rules each match a private, prepared copy of the
+text. The judge always receives the original text, and the caller's input is never changed.
+Run this validator under <code>Guard(normalize=False)</code>: engine normalization folds homoglyphs
+before any validator runs, so the judge would receive folded text.</p>
+<p><strong>Normalization and obfuscation folding.</strong> Both are steps of the same text normalization
+(:class:<code>aegis.NormalizationConfig</code>), and both change only the private matching copies. They
+are separate switches for four reasons:</p>
+<ol>
+<li><code>normalize</code> removes only cosmetic differences: full-width letters (<code>ｂｒｉｂｅ</code>),
+   invisible characters, and extra spaces. It never changes the words.</li>
+<li><code>fold_obfuscation</code> replaces digits and symbols that look like letters, so <code>br1b3</code>
+   becomes <code>bribe</code>. This is a guess, and it can be wrong: <code>mp3</code> becomes <code>mpe</code> too.</li>
+<li><code>normalize</code> applies to literal and pattern rules. <code>fold_obfuscation</code> applies to literal
+   rules only, because a pattern that says <code>\d</code> means a real digit.</li>
+<li>Each works without the other. Folding replaces look-alikes with lowercase letters, so it
+   cannot be combined with <code>case_sensitive=True</code>.</li>
+</ol>
+<p>Turn on <code>normalize</code> to stop cosmetic tricks. Also turn on <code>fold_obfuscation</code> when people
+are likely to disguise terms with digits and symbols, and accept that some ordinary words,
+such as <code>mp3</code>, are folded too.</p>
+<p><strong>Failures.</strong> Every expected model failure becomes a specific <code>COMPLIANCE_MODEL_*</code> code,
+never a pass and never a violation. There is no retry, no fallback model, and no fail-open
+switch. <code>asyncio.CancelledError</code>, a <code>ValueError</code> from the client (a caller bug under the
+client contract), and any unexpected exception propagate.</p>
+<p><strong>Details.</strong> Every result carries <code>decision</code> (<code>pass</code>, <code>violation</code>, or
+<code>indeterminate</code>), <code>mode</code>, <code>model_called</code>, <code>rules_total</code>, and <code>rules_evaluated</code>, plus
+<code>direction</code> when set, and <code>prompt_revision</code> and <code>client</code> when the judge was called. A
+violation adds <code>rule_id</code> (the first matching rule in configuration order), <code>rule_ids</code>,
+<code>match_count</code> (distinct rules), <code>match_types</code> (deterministic codes only), <code>severity</code>
+(the highest set), and <code>rule_source</code> (when set). The validator keeps no per-call state and
+emits no log lines, so concurrent calls are independent.</p>
+<p><strong>Determinism.</strong> In <code>deterministic</code> mode the same text, policy, configuration, and Python
+version give the same result. Unicode data can differ between Python versions. Any result
+reached through the judge has no reproducibility guarantee.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>from aegis import Guard
+rule = LiteralRule(id="no-bribery", terms=["bribe", "kickback"])
+guard = Guard("input").use(ComplianceCheck(rules=[rule]))
+result = await guard.validate("Offer the inspector a small bribe.")
+result.failures[0].error_code
+'COMPLIANCE_RULE_MATCHED'</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+        <p>Configure and freeze the policy.</p>
+<p>Constructing the validator makes no network call. The policy is copied, so later changes
+to the caller's lists have no effect.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>rules</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="aegis.validators.detection.compliance_check._rules.Rule">Rule</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The policy: 1 to 256 :class:<code>LiteralRule</code>, :class:<code>PatternRule</code>, and
+:class:<code>TopicRule</code> objects with unique ids. Order matters: the first matching
+rule is the one reported as <code>rule_id</code>. Caps: 1,024 literal terms, 64 terms in
+fuzzy-enabled rules, 64 patterns, and 16 topic rules.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>llm_client</code>
+            </td>
+            <td>
+                  <code><span title="aegis.model_clients.LLMClient">LLMClient</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The client that judges topic rules. Required if and only if the policy has
+topic rules, because a rule must never be silently unenforced and a client must
+never be silently unused. Passing one is the explicit opt-in to sending the text
+to a model provider.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>direction</code>
+            </td>
+            <td>
+                  <code><span title="aegis.validators.detection.compliance_check._judge.Direction">Direction</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"input"</code> or <code>"output"</code>: whether the text is sent to the agent or
+written by it. Required if and only if the policy has topic rules, because a rule
+can mean different things for a request and a response, and the deterministic
+stage never reads it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>normalize</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, apply Unicode NFKC normalization and strip format
+characters before matching, and collapse whitespace for literal rules, so
+full-width forms, zero-width characters, and extra spacing no longer evade a
+rule. Off by default, so matching is literal unless you opt in. See
+"Normalization and obfuscation folding" above for how it differs from
+<code>fold_obfuscation</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>case_sensitive</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>False</code> (default), literal and pattern matching ignore case.
+This works with or without <code>normalize</code>. Inline flags such as <code>(?-i:...)</code> keep
+part of a pattern case-sensitive.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fold_obfuscation</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, join spaced-out letters and map look-alike digits
+and symbols to letters for literal rules (<code>br1b3</code> and <code>b.r.i.b.e</code> match
+<code>bribe</code>). Plain numbers are never folded. Off by default because mixed tokens
+such as <code>mp3</code> carry meaning in ordinary text. Never applied to patterns or to
+the text the judge receives. It works with or without <code>normalize</code>, but it
+requires <code>case_sensitive=False</code>, because the folded letters are lowercase. See
+"Normalization and obfuscation folding" above.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_input_chars</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The longest text, counting the newlines that join items, the
+validator will inspect. Default 32,768.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="aegis.validators.detection.compliance_check._validator.DEFAULT_MAX_INPUT_CHARS">DEFAULT_MAX_INPUT_CHARS</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the configuration is invalid: an empty or non-sequence <code>rules</code>, a
+non-rule entry, a duplicate id, an exceeded cap, a term that is empty after
+normalization, a fuzzy rule with no eligible term (6 to 64 characters and at
+most 4 words), topic rules without <code>llm_client</code> or <code>direction</code>, an
+<code>llm_client</code> or <code>direction</code> without topic rules, an unknown <code>direction</code>, a
+non-bool flag, a <code>max_input_chars</code> that is not a positive integer,
+<code>fold_obfuscation=True</code> with <code>case_sensitive=True</code>, or topic rules too large
+for the judge's request limit. Messages name rules by id or position, never by
+their text.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+                  <details class="mkdocstrings-source">
+                    <summary>Source code in <code>src/aegis/validators/detection/compliance_check/_validator.py</code></summary>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-254">254</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-255">255</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-256">256</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-257">257</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-258">258</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-259">259</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-260">260</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-261">261</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-262">262</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-263">263</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck--source--__codelineno-0-313">313</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-205" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-205"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-206" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-206"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-207" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-207"></a>    <span class="n">rules</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Rule</span><span class="p">],</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-208" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-208"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-209" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-209"></a>    <span class="n">llm_client</span><span class="p">:</span> <span class="n">LLMClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-210" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-210"></a>    <span class="n">direction</span><span class="p">:</span> <span class="n">Direction</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-211" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-211"></a>    <span class="n">normalize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-212" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-212"></a>    <span class="n">case_sensitive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-213" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-213"></a>    <span class="n">fold_obfuscation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-214" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-214"></a>    <span class="n">max_input_chars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_MAX_INPUT_CHARS</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-215" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-215"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-216" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-216"></a><span class="w">    </span><span class="sd">"""Configure and freeze the policy.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-217" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-217"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-218" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-218"></a><span class="sd">    Constructing the validator makes no network call. The policy is copied, so later changes</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-219" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-219"></a><span class="sd">    to the caller's lists have no effect.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-220" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-220"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-221" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-221"></a><span class="sd">    Args:</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-222" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-222"></a><span class="sd">        rules: The policy: 1 to 256 :class:`LiteralRule`, :class:`PatternRule`, and</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-223" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-223"></a><span class="sd">            :class:`TopicRule` objects with unique ids. Order matters: the first matching</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-224" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-224"></a><span class="sd">            rule is the one reported as ``rule_id``. Caps: 1,024 literal terms, 64 terms in</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-225" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-225"></a><span class="sd">            fuzzy-enabled rules, 64 patterns, and 16 topic rules.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-226" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-226"></a><span class="sd">        llm_client: The client that judges topic rules. Required if and only if the policy has</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-227" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-227"></a><span class="sd">            topic rules, because a rule must never be silently unenforced and a client must</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-228" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-228"></a><span class="sd">            never be silently unused. Passing one is the explicit opt-in to sending the text</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-229" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-229"></a><span class="sd">            to a model provider.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-230" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-230"></a><span class="sd">        direction: ``"input"`` or ``"output"``: whether the text is sent to the agent or</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-231" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-231"></a><span class="sd">            written by it. Required if and only if the policy has topic rules, because a rule</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-232" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-232"></a><span class="sd">            can mean different things for a request and a response, and the deterministic</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-233" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-233"></a><span class="sd">            stage never reads it.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-234" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-234"></a><span class="sd">        normalize: When ``True``, apply Unicode NFKC normalization and strip format</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-235" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-235"></a><span class="sd">            characters before matching, and collapse whitespace for literal rules, so</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-236" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-236"></a><span class="sd">            full-width forms, zero-width characters, and extra spacing no longer evade a</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-237" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-237"></a><span class="sd">            rule. Off by default, so matching is literal unless you opt in. See</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-238" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-238"></a><span class="sd">            "Normalization and obfuscation folding" above for how it differs from</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-239" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-239"></a><span class="sd">            ``fold_obfuscation``.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-240" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-240"></a><span class="sd">        case_sensitive: When ``False`` (default), literal and pattern matching ignore case.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-241" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-241"></a><span class="sd">            This works with or without ``normalize``. Inline flags such as ``(?-i:...)`` keep</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-242" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-242"></a><span class="sd">            part of a pattern case-sensitive.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-243" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-243"></a><span class="sd">        fold_obfuscation: When ``True``, join spaced-out letters and map look-alike digits</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-244" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-244"></a><span class="sd">            and symbols to letters for literal rules (``br1b3`` and ``b.r.i.b.e`` match</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-245" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-245"></a><span class="sd">            ``bribe``). Plain numbers are never folded. Off by default because mixed tokens</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-246" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-246"></a><span class="sd">            such as ``mp3`` carry meaning in ordinary text. Never applied to patterns or to</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-247" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-247"></a><span class="sd">            the text the judge receives. It works with or without ``normalize``, but it</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-248" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-248"></a><span class="sd">            requires ``case_sensitive=False``, because the folded letters are lowercase. See</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-249" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-249"></a><span class="sd">            "Normalization and obfuscation folding" above.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-250" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-250"></a><span class="sd">        max_input_chars: The longest text, counting the newlines that join items, the</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-251" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-251"></a><span class="sd">            validator will inspect. Default 32,768.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-252" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-252"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-253" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-253"></a><span class="sd">    Raises:</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-254" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-254"></a><span class="sd">        ValueError: If the configuration is invalid: an empty or non-sequence ``rules``, a</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-255" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-255"></a><span class="sd">            non-rule entry, a duplicate id, an exceeded cap, a term that is empty after</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-256" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-256"></a><span class="sd">            normalization, a fuzzy rule with no eligible term (6 to 64 characters and at</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-257" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-257"></a><span class="sd">            most 4 words), topic rules without ``llm_client`` or ``direction``, an</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-258" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-258"></a><span class="sd">            ``llm_client`` or ``direction`` without topic rules, an unknown ``direction``, a</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-259" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-259"></a><span class="sd">            non-bool flag, a ``max_input_chars`` that is not a positive integer,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-260" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-260"></a><span class="sd">            ``fold_obfuscation=True`` with ``case_sensitive=True``, or topic rules too large</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-261" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-261"></a><span class="sd">            for the judge's request limit. Messages name rules by id or position, never by</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-262" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-262"></a><span class="sd">            their text.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-263" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-263"></a><span class="sd">    """</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-264" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-264"></a>    <span class="n">policy</span> <span class="o">=</span> <span class="n">_check_policy</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-265" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-265"></a>    <span class="n">_check_flags</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-266" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-266"></a>        <span class="n">normalize</span><span class="o">=</span><span class="n">normalize</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-267" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-267"></a>        <span class="n">case_sensitive</span><span class="o">=</span><span class="n">case_sensitive</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-268" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-268"></a>        <span class="n">fold_obfuscation</span><span class="o">=</span><span class="n">fold_obfuscation</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-269" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-269"></a>    <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-270" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-270"></a>    <span class="n">_check_positive_int</span><span class="p">(</span><span class="s2">"max_input_chars"</span><span class="p">,</span> <span class="n">max_input_chars</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-271" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-271"></a>    <span class="k">if</span> <span class="n">direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">direction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"input"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">):</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-272" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-272"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"direction must be 'input', 'output', or None."</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-273" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-273"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-274" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-274"></a>    <span class="n">topic_rules</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rule</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">policy</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">TopicRule</span><span class="p">))</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-275" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-275"></a>    <span class="n">_check_judge_options</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-276" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-276"></a>        <span class="n">has_topic_rules</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">topic_rules</span><span class="p">),</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-277" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-277"></a>        <span class="n">llm_client</span><span class="o">=</span><span class="n">llm_client</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-278" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-278"></a>        <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-279" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-279"></a>    <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-280" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-280"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-281" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-281"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_policy</span> <span class="o">=</span> <span class="n">policy</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-282" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-282"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_direction</span> <span class="o">=</span> <span class="n">direction</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-283" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-283"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_max_input_chars</span> <span class="o">=</span> <span class="n">max_input_chars</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-284" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-284"></a>    <span class="n">deterministic_rules</span> <span class="o">=</span> <span class="p">[</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-285" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-285"></a>        <span class="p">(</span><span class="n">rule_index</span><span class="p">,</span> <span class="n">rule</span><span class="p">)</span> <span class="k">for</span> <span class="n">rule_index</span><span class="p">,</span> <span class="n">rule</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">LiteralRule</span> <span class="o">|</span> <span class="n">PatternRule</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-286" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-286"></a>    <span class="p">]</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-287" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-287"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_deterministic_rule_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">deterministic_rules</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-288" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-288"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span><span class="p">:</span> <span class="n">Mode</span> <span class="o">=</span> <span class="n">_derive_mode</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-289" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-289"></a>        <span class="n">has_deterministic_rules</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">deterministic_rules</span><span class="p">),</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-290" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-290"></a>        <span class="n">has_topic_rules</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">topic_rules</span><span class="p">),</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-291" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-291"></a>    <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-292" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-292"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_deterministic</span> <span class="o">=</span> <span class="n">DeterministicStage</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-293" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-293"></a>        <span class="n">deterministic_rules</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-294" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-294"></a>        <span class="n">normalize</span><span class="o">=</span><span class="n">normalize</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-295" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-295"></a>        <span class="n">case_sensitive</span><span class="o">=</span><span class="n">case_sensitive</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-296" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-296"></a>        <span class="n">fold_obfuscation</span><span class="o">=</span><span class="n">fold_obfuscation</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-297" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-297"></a>        <span class="n">max_input_chars</span><span class="o">=</span><span class="n">max_input_chars</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-298" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-298"></a>    <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-299" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-299"></a>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-300" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-300"></a>    <span class="c1"># A topic ordinal is the rule's position among the topic rules. This maps it back to the</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-301" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-301"></a>    <span class="c1"># rule's position in the full policy, which is what results report.</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-302" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-302"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_rule_index_by_ordinal</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-303" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-303"></a>        <span class="n">rule_index</span> <span class="k">for</span> <span class="n">rule_index</span><span class="p">,</span> <span class="n">rule</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">TopicRule</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-304" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-304"></a>    <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-305" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-305"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_judge</span><span class="p">:</span> <span class="n">TopicJudge</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-306" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-306"></a>    <span class="k">if</span> <span class="n">topic_rules</span> <span class="ow">and</span> <span class="n">llm_client</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-307" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-307"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_judge</span> <span class="o">=</span> <span class="n">TopicJudge</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-308" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-308"></a>            <span class="n">client</span><span class="o">=</span><span class="n">llm_client</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-309" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-309"></a>            <span class="n">topic_rules</span><span class="o">=</span><span class="n">topic_rules</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-310" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-310"></a>            <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-311" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-311"></a>            <span class="n">max_request_chars</span><span class="o">=</span><span class="n">JUDGE_MAX_REQUEST_CHARS</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-312" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-312"></a>            <span class="n">deadline_seconds</span><span class="o">=</span><span class="n">JUDGE_DEADLINE_SECONDS</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-313" name="aegis.validators.detection.ComplianceCheck--source--__codelineno-0-313"></a>        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+                  </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aegis.validators.detection.ComplianceCheck.validate" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <code class="highlight language-python"><span class="n">validate</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#aegis.validators.detection.ComplianceCheck.validate" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check the text against the policy and report one verdict.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>view</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="              aegis.ContentView(items)
+
+  
+      dataclass
+   (aegis.validators.base.ContentView)" href="../../../api-reference/#aegis.ContentView">ContentView</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The text to check. Every item must be <code>TEXT</code> with a <code>str</code> value. Items are
+joined with <code>"\n"</code> (<code>view.render()</code>). With <code>normalize=True</code>, a phrase split
+across items is matched where the split is at whitespace.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>metadata</code>
+            </td>
+            <td>
+                  <code><span title="aegis.metadata.GuardMetadata">GuardMetadata</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Not read in this version. No conversation history is used.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            aegis.ValidationResult = PassedResult | FailedResult
+
+  
+      module-attribute
+   (aegis.validators.base.ValidationResult)" href="../../../api-reference/#aegis.ValidationResult">ValidationResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>PassedResult</code> when no rule was triggered, or exactly one <code>FailedResult</code> carrying</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            aegis.ValidationResult = PassedResult | FailedResult
+
+  
+      module-attribute
+   (aegis.validators.base.ValidationResult)" href="../../../api-reference/#aegis.ValidationResult">ValidationResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the highest-precedence code (see the class docstring).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aegis/validators/detection/compliance_check/_validator.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-355">355</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-315" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-315"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-316" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-316"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-317" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-317"></a>    <span class="n">view</span><span class="p">:</span> <span class="n">ContentView</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-318" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-318"></a>    <span class="n">metadata</span><span class="p">:</span> <span class="n">GuardMetadata</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-319" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-319"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidationResult</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-320" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-320"></a><span class="w">    </span><span class="sd">"""Check the text against the policy and report one verdict.</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-321" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-321"></a>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-322" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-322"></a><span class="sd">    Args:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-323" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-323"></a><span class="sd">        view: The text to check. Every item must be ``TEXT`` with a ``str`` value. Items are</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-324" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-324"></a><span class="sd">            joined with ``"\\n"`` (``view.render()``). With ``normalize=True``, a phrase split</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-325" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-325"></a><span class="sd">            across items is matched where the split is at whitespace.</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-326" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-326"></a><span class="sd">        metadata: Not read in this version. No conversation history is used.</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-327" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-327"></a>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-328" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-328"></a><span class="sd">    Returns:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-329" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-329"></a><span class="sd">        ``PassedResult`` when no rule was triggered, or exactly one ``FailedResult`` carrying</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-330" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-330"></a><span class="sd">        the highest-precedence code (see the class docstring).</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-331" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-331"></a><span class="sd">    """</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-332" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-332"></a>    <span class="n">preflight_failure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preflight</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-333" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-333"></a>    <span class="k">if</span> <span class="n">preflight_failure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-334" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-334"></a>        <span class="k">return</span> <span class="n">preflight_failure</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-335" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-335"></a>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-336" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-336"></a>    <span class="n">candidate</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">render</span><span class="p">()</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-337" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-337"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">candidate</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-338" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-338"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_passed</span><span class="p">(</span><span class="n">rules_evaluated</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">empty</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-339" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-339"></a>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-340" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-340"></a>    <span class="n">outcome</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deterministic</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-341" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-341"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outcome</span><span class="p">,</span> <span class="n">OversizedCopy</span><span class="p">):</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-342" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-342"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_failed</span><span class="p">(</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-343" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-343"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">COMPLIANCE_INPUT_TOO_LARGE</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-344" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-344"></a>            <span class="s2">"Text exceeds the inspection limit after normalization."</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-345" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-345"></a>            <span class="n">decision</span><span class="o">=</span><span class="s2">"indeterminate"</span><span class="p">,</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-346" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-346"></a>            <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"normalized_chars"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">:</span> <span class="n">outcome</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="n">outcome</span><span class="o">.</span><span class="n">limit</span><span class="p">},</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-347" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-347"></a>        <span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-348" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-348"></a>    <span class="k">if</span> <span class="n">outcome</span><span class="o">.</span><span class="n">exact_hits</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-349" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-349"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deterministic_violation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">COMPLIANCE_RULE_MATCHED</span><span class="p">,</span> <span class="n">outcome</span><span class="o">.</span><span class="n">exact_hits</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-350" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-350"></a>    <span class="k">if</span> <span class="n">outcome</span><span class="o">.</span><span class="n">fuzzy_hits</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-351" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-351"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deterministic_violation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">COMPLIANCE_RULE_SUSPECTED</span><span class="p">,</span> <span class="n">outcome</span><span class="o">.</span><span class="n">fuzzy_hits</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-352" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-352"></a>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-353" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-353"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_judge</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-354" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-354"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_passed</span><span class="p">(</span><span class="n">rules_evaluated</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_deterministic_rule_count</span><span class="p">)</span>
+<a id="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-355" name="aegis.validators.detection.ComplianceCheck.validate--source--__codelineno-0-355"></a>    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_judge</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_judge</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="aegis.validators.detection.compliance_check.LiteralRule" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>              <code class="highlight language-python"><span class="n">aegis</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">detection</span><span class="o">.</span><span class="n">compliance_check</span><span class="o">.</span><span class="n">LiteralRule</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">boundary</span><span class="o">=</span><span class="s1">'word'</span><span class="p">,</span> <span class="n">fuzzy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aegis.validators.detection.compliance_check.LiteralRule" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A rule triggered when a configured word or phrase occurs in the text.</p>
+<p>Terms are literal text: regex metacharacters have no meaning, so <code>C++</code> matches <code>C++</code>. A
+match rejects the text whatever its context, including a quotation or a negation. Express a
+contextual ban as a :class:<code>TopicRule</code> instead.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.id">id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The rule's stable handle, reported in results: 1 to 64 lowercase ASCII letters,
+digits, <code>.</code>, <code>_</code>, or <code>-</code>, starting with a letter or digit. It must not be
+confidential.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.terms">terms</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One or more words or phrases, each up to 2,048 characters. Stored as a tuple.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.boundary">boundary</span></code></td>
+            <td>
+                  <code><span title="aegis._matching.Boundary">Boundary</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"word"</code> (default) matches a term only where no word character flanks it, so
+<code>cat</code> does not match <code>category</code>. <code>"substring"</code> matches anywhere, for scripts
+written without spaces such as Chinese or Thai.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.fuzzy">fuzzy</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When <code>True</code>, also match words within a small edit distance of a term of 6 to
+64 characters and at most 4 words, measured on the term's words joined by single
+spaces. Other terms in the rule match exactly only, and at least one term must be
+eligible. Word mode only. A match found only this way is reported as suspected, not
+matched. Enable it only for long, distinctive terms.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.severity">severity</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            aegis.validators.detection.compliance_check.Severity (aegis.validators.detection.compliance_check._rules.Severity)" href="#aegis.validators.detection.compliance_check.Severity">Severity</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An optional label reported with a match. It never changes the verdict.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.LiteralRule.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional provenance, such as the policy section the rule implements. Up to 256
+characters, reported with a match, so it must not be confidential.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>LiteralRule(id="no-bribery", terms=["bribe", "kickback"]).terms
+('bribe', 'kickback')</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="aegis.validators.detection.compliance_check.PatternRule" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>              <code class="highlight language-python"><span class="n">aegis</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">detection</span><span class="o">.</span><span class="n">compliance_check</span><span class="o">.</span><span class="n">PatternRule</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">patterns</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aegis.validators.detection.compliance_check.PatternRule" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A rule triggered when a configured regular expression has a non-empty match.</p>
+<p>Patterns use Python <code>re</code> with search semantics, so add anchors (<code>^</code>, <code>$</code>) when the whole
+text must match. Matching is case-insensitive unless the validator sets
+<code>case_sensitive=True</code>; an inline flag such as <code>(?-i:ID)</code> keeps part of a pattern
+case-sensitive.</p>
+<p>Patterns must come from trusted configuration, never from end-user or model output. Python
+<code>re</code> backtracks and has no timeout, so a pattern with nested quantifiers such as <code>(a+)+</code>
+can stall the process on crafted input. Prefer atomic groups <code>(?&gt;...)</code> and possessive
+quantifiers (<code>*+</code>, <code>++</code>).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.PatternRule.id">id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The rule's stable handle (same format as :attr:<code>LiteralRule.id</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.PatternRule.patterns">patterns</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One or more patterns, each up to 2,048 characters. A pattern that does not
+compile is rejected. So is a pattern that matches the empty string, because it would
+match every text. A pattern that can only match zero-width, such as a bare lookahead
+<code>(?=x)</code>, is accepted but never triggers, because empty matches are ignored. Stored
+as a tuple.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.PatternRule.severity">severity</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            aegis.validators.detection.compliance_check.Severity (aegis.validators.detection.compliance_check._rules.Severity)" href="#aegis.validators.detection.compliance_check.Severity">Severity</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An optional label reported with a match. It never changes the verdict.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.PatternRule.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional, non-confidential provenance, up to 256 characters.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>PatternRule(id="no-ticket-ids", patterns=[r"\bTKT-\d{6}\b"]).id
+'no-ticket-ids'</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="aegis.validators.detection.compliance_check.TopicRule" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>              <code class="highlight language-python"><span class="n">aegis</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">detection</span><span class="o">.</span><span class="n">compliance_check</span><span class="o">.</span><span class="n">TopicRule</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">definition</span><span class="p">,</span> <span class="n">violating_examples</span><span class="o">=</span><span class="p">(),</span> <span class="n">allowed_examples</span><span class="o">=</span><span class="p">(),</span> <span class="n">severity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aegis.validators.detection.compliance_check.TopicRule" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A rule triggered when an LLM judge decides the text falls under a definition.</p>
+<p>Write the definition as a positive, declarative description of the forbidden subject, with no
+instructions and no exceptions. Put exceptions in <code>allowed_examples</code>. The judge exempts
+educational, quoted, or hypothetical text only where the definition or the allowed examples
+say so.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.id">id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The rule's stable handle (same format as :attr:<code>LiteralRule.id</code>). It is never sent
+to the judge.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.definition">definition</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The subject, up to 1,000 characters.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.violating_examples">violating_examples</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Up to five short texts (200 characters each) that fall under the
+rule. Optional but recommended. Stored as a tuple.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.allowed_examples">allowed_examples</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Up to five short texts (200 characters each) that look close but do not
+fall under the rule. Optional but recommended. Stored as a tuple.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.severity">severity</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            aegis.validators.detection.compliance_check.Severity (aegis.validators.detection.compliance_check._rules.Severity)" href="#aegis.validators.detection.compliance_check.Severity">Severity</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An optional label reported with a violation. It never changes the verdict and
+is never sent to the judge.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aegis.validators.detection.compliance_check.TopicRule.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional, non-confidential provenance, up to 256 characters. Never sent to the
+judge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>rule = TopicRule(
+...     id="no-investment-advice",
+...     definition="Recommendations to buy, sell, or hold specific securities.",
+...     allowed_examples=["An explanation of what an index fund is."],
+... )
+rule.allowed_examples
+('An explanation of what an index fund is.',)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="aegis.validators.detection.compliance_check.Severity" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <code>aegis.validators.detection.compliance_check.Severity</code>
+
+
+<a href="#aegis.validators.detection.compliance_check.Severity" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="enum.StrEnum">StrEnum</span></code></p>
+
+
+
+        <p>An operator-assigned label for how serious a rule's violation is.</p>
+<p>Severity is reported in the failure details and never changes the verdict: a <code>LOW</code> rule
+rejects text exactly as a <code>CRITICAL</code> one does. Members are declared from lowest to highest,
+and :attr:<code>rank</code> follows that order, so the most serious matched rule can be reported.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="aegis.validators.detection.compliance_check.Severity.rank" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <code class="highlight language-python"><span class="n">rank</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#aegis.validators.detection.compliance_check.Severity.rank" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return this severity's position from lowest (0) to highest.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "content.code.annotate", "navigation.instant", "navigation.sections", "navigation.tabs", "navigation.expand", "navigation.indexes", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
