@@ -1292,6 +1292,8 @@
       
         
       
+        
+      
     
     
     
@@ -1410,6 +1412,34 @@
     
   
     Prompt Leakage Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validators/detection/scope-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope Check
   
 
     
@@ -1920,8 +1950,8 @@
 <h1 id="model-backed-clients">Model-backed clients<a class="headerlink" href="#model-backed-clients" title="Permanent link">&para;</a></h1>
 <p>This page is for wiring an <code>aegis</code> validator to an external model. It explains the
 <code>LLMClient</code> seam, the two clients that ship today, and how model failures are reported.</p>
-<p>Every built-in validator today is deterministic: plain Python, no network. A future
-validator may instead want a model's judgement (for example a scope or compliance check).
+<p>Most built-in validators are deterministic: plain Python, no network. A validator may instead
+want a model's judgement (for example <code>ScopeCheck</code>, or a future compliance check).
 Rather than let each such validator reach a provider directly, <code>aegis</code> puts a small seam in
 between: the validator depends only on the <code>LLMClient</code> protocol, and your application builds
 a concrete client and injects it. Provider SDKs, API keys, and wire formats stay out of
