@@ -43,7 +43,7 @@ body:
       label: Release gates
       description: Confirm each before calling go. Leave unchecked and note the blocker below if not met.
       options:
-        - label: "`release/X.Y` cut from `main`"
+        - label: "`release/X.Y.Z` cut from `main` (or from the fixed release's tag, for a hotfix)"
         - label: "`CHANGELOG.md` updated with a dated `## [X.Y.Z]` section"
         - label: All tests green on the release branch
         - label: Vulnerability scan clean (or findings triaged as non-blocking)
