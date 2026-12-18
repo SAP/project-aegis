@@ -12,8 +12,11 @@ on:
     branches:
       - main
   pull_request:
+    # Release branches too: a PR into release/X.Y.Z changes the code that ships,
+    # so it gets the same scan as a PR into main.
     branches:
       - main
+      - "release/**"
   schedule:
     - cron: '40 22 * * 0'   # weekly (Sun 22:40 UTC) so new CodeQL rules re-scan existing code
   workflow_dispatch:
