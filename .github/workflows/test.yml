@@ -110,3 +110,51 @@ jobs:
 
       - name: Run model-client tests against the real SDK
         run: uv run pytest tests/model_clients -q
+
+  # Checks that sap-aegis installs and works next to the newest sap-cloud-sdk release:
+  # 1. The install step fails if the two packages cannot be resolved together.
+  # 2. The full suite then runs in that shared environment, including
+  #    tests/integration/test_sap_cloud_sdk_compat.py, which other jobs skip.
+  # The newest release is looked up on every run, so a conflicting sap-cloud-sdk release
+  # fails the next pull request or push to main.
+  test-sap-cloud-sdk-compat:
+    name: pytest (sap-cloud-sdk compat)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        # SHA-pinned for the same reason as the jobs above.
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+
+      - name: Install sap-aegis alongside the newest sap-cloud-sdk
+        # 1. A fresh resolution, not `uv sync`: uv.lock pins development versions, but
+        #    this job checks what a user gets. `.` installs this checkout as a package.
+        # 2. [extensibility] pulls in a2a-sdk, which both packages constrain. telemetry
+        #    and sap-ai-core are the optional runtime extras of aegis. dev adds pytest.
+        # 3. sap-cloud-sdk is pinned to its newest release. Unpinned, a conflict makes
+        #    the install silently backtrack to an old sap-cloud-sdk, and the job passes.
+        # If PyPI cannot be reached after 3 retries, the step stops instead of
+        # installing an unpinned sap-cloud-sdk.
+        run: |
+          latest="$(curl -fsSL --retry 3 --retry-all-errors https://pypi.org/pypi/sap-cloud-sdk/json \
+            | python3 -c 'import json, sys; print(json.load(sys.stdin)["info"]["version"])')"
+          echo "Newest sap-cloud-sdk release: ${latest}"
+          uv venv --python 3.13
+          uv pip install ".[dev,telemetry,sap-ai-core]" "sap-cloud-sdk[extensibility]==${latest}"
+
+      - name: Show resolved versions
+        # Logged so a failure can be traced to the upstream release that caused it.
+        run: uv pip list
+
+      - name: Pytest
+        # --no-sync keeps uv from syncing to uv.lock, which would undo the install above.
+        run: uv run --no-sync pytest -q
