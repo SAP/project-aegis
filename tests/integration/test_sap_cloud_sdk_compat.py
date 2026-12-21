@@ -1,9 +1,13 @@
 """Compatibility test: sap-aegis running in the same process as sap-cloud-sdk.
 
-Runs only in the ``pytest (sap-cloud-sdk compat)`` CI job. Other jobs do not install
-sap-cloud-sdk, so ``pytest.importorskip`` below skips this module. The job's install step
-proves the two packages resolve together. This test proves they work together: an aegis
-guard span is recorded as a child of the sap-cloud-sdk span it runs under.
+Runs only in the ``pytest (sap-cloud-sdk compat)`` CI job. The job's install step proves
+the two packages resolve together. This test proves they work together: an aegis guard
+span is recorded as a child of the sap-cloud-sdk span it runs under.
+
+Other jobs do not install sap-cloud-sdk, so this module skips when the package is missing.
+It checks only that the package is installed, without importing it, so a package that is
+installed but broken is not mistaken for a missing one: the scenario fails to import it,
+and the test fails instead of skipping.
 
 The scenario runs in a fresh interpreter for two reasons:
 
@@ -14,12 +18,16 @@ The scenario runs in a fresh interpreter for two reasons:
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 
 import pytest
 
-pytest.importorskip("sap_cloud_sdk", reason="requires sap-cloud-sdk (installed in the sap-cloud-sdk compat CI job)")
+# Not pytest.importorskip: it also skips when the package is installed but fails to
+# import, which would hide a broken sap-cloud-sdk release in the compat job.
+if importlib.util.find_spec("sap_cloud_sdk") is None:
+    pytest.skip("requires sap-cloud-sdk (installed in the sap-cloud-sdk compat CI job)", allow_module_level=True)
 
 _SCENARIO = """
 import asyncio
