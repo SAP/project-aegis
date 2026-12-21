@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
 ### Fixed
 
 - **`opentelemetry-api` and `opentelemetry-sdk` requirement relaxed to `>=1.20,<2`.** The `>=1.45.2`
